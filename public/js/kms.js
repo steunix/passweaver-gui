@@ -68,7 +68,7 @@ async function kmsSave () {
     description: JH.value(domCache.kmsDescription),
     type: JH.value(domCache.kmsType),
     config: JH.value(domCache.kmsConfig),
-    active: domCache.kmsActive.hasAttribute('checked')
+    active: domCache.kmsActive.checked
   }
 
   domCache.kmsDialog.open = false
@@ -142,9 +142,9 @@ async function kmsEditFill (kmsid) {
   JH.value(domCache.kmsType, '' + body.data.type)
   JH.value(domCache.kmsConfig, body.data.config)
   if (!body.data.active) {
-    domCache.kmsActive.removeAttribute('checked')
+    domCache.kmsActive.checked = false
   } else {
-    domCache.kmsActive.setAttribute('checked', 'checked')
+    domCache.kmsActive.checked = true
   }
 
   kmsSaveEnable()
